@@ -72,3 +72,4 @@ python -m http.server
 | 閲覧UI | [Grok・Perplexity・Museの原記録](docs/import-reader.md) / [絞り込み](docs/article-filters.md) / [共有URL・履歴](docs/view-urls.md) / [キーボード・通知・再試行](docs/accessibility.md) |
 | 検証・意思決定 | [ブラウザE2E](docs/browser-tests.md) / [PLaMo評価](docs/plamo-evaluation-2026-10.md) / [Grok評価](docs/grok-x-evaluation-2026-10.md) |
 | 改善案 | [将来の候補と過去の棚卸](docs/feature-ideas.md)（採用決定・現行仕様とは別） |
+| 変更履歴 | [CHANGELOG](CHANGELOG.md)（主要な変更・PoCと本採用の区別・版の扱い） |
