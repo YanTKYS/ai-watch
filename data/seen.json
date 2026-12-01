@@ -223,6 +223,12 @@
   "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization": {
     "first_seen": "2026-11-26"
   },
+  "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains": {
+    "first_seen": "2026-12-01"
+  },
+  "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026": {
+    "first_seen": "2026-12-01"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v1.14.0": {
     "first_seen": "2026-10-18",
     "grouped_into": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v1.15.0"
@@ -258,6 +264,9 @@
   },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.14.0": {
     "first_seen": "2026-11-25"
+  },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.15.0": {
+    "first_seen": "2026-12-01"
   },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.2.0": {
     "first_seen": "2026-10-24",
@@ -380,6 +389,9 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.332": {
     "first_seen": "2026-11-25"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.333": {
+    "first_seen": "2026-12-01"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -466,6 +478,9 @@
     "excluded": "customer_story",
     "first_seen": "2026-11-25"
   },
+  "https://openai.com/business/customer-stories/netomi-2026": {
+    "first_seen": "2026-12-01"
+  },
   "https://openai.com/business/customer-stories/revolut": {
     "excluded": "customer_story",
     "first_seen": "2026-11-18"
@@ -477,6 +492,10 @@
   "https://openai.com/business/customer-stories/shield": {
     "excluded": "customer_story",
     "first_seen": "2026-11-14"
+  },
+  "https://openai.com/business/customer-stories/smart-biz-it-dots": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-01"
   },
   "https://openai.com/business/customer-stories/sumitomo-life": {
     "excluded": "customer_story",
@@ -825,6 +844,10 @@
   "https://openai.com/index/partnering-with-hacktron": {
     "excluded": "partnership",
     "first_seen": "2026-11-07"
+  },
+  "https://openai.com/index/people-must-remain-in-control-of-the-future": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-01"
   },
   "https://openai.com/index/perplexity-and-intelligence": {
     "excluded": "low_score",
