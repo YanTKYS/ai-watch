@@ -9,6 +9,12 @@
     "excluded": "low_score",
     "first_seen": "2026-12-03"
   },
+  "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api": {
+    "first_seen": "2026-12-04"
+  },
+  "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot": {
+    "first_seen": "2026-12-04"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -289,6 +295,9 @@
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.16.0": {
     "first_seen": "2026-12-03"
   },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.17.0": {
+    "first_seen": "2026-12-04"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.2.0": {
     "first_seen": "2026-10-24",
     "grouped_into": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0"
@@ -416,6 +425,13 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.334": {
     "first_seen": "2026-12-03"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.335": {
+    "first_seen": "2026-12-04",
+    "grouped_into": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+  },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.336": {
+    "first_seen": "2026-12-04"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -482,6 +498,10 @@
     "excluded": "customer_story",
     "first_seen": "2026-11-25"
   },
+  "https://openai.com/business/customer-stories/godaddy": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-04"
+  },
   "https://openai.com/business/customer-stories/gondola": {
     "excluded": "customer_story",
     "first_seen": "2026-11-13"
@@ -505,8 +525,24 @@
     "excluded": "customer_story",
     "first_seen": "2026-11-25"
   },
+  "https://openai.com/business/customer-stories/intuit": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-04"
+  },
+  "https://openai.com/business/customer-stories/leave-a-nest": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-04"
+  },
+  "https://openai.com/business/customer-stories/momentic": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-04"
+  },
   "https://openai.com/business/customer-stories/netomi-2026": {
     "first_seen": "2026-12-01"
+  },
+  "https://openai.com/business/customer-stories/pillsbury": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-04"
   },
   "https://openai.com/business/customer-stories/revolut": {
     "excluded": "customer_story",
@@ -693,6 +729,10 @@
     "excluded": "low_score",
     "first_seen": "2026-11-17"
   },
+  "https://openai.com/index/expanding-our-salesforce-partnership": {
+    "excluded": "partnership",
+    "first_seen": "2026-12-04"
+  },
   "https://openai.com/index/fair-use-benefits-everyone": {
     "excluded": "low_score",
     "first_seen": "2026-10-31"
@@ -749,6 +789,10 @@
     "excluded": "customer_story",
     "first_seen": "2026-10-30"
   },
+  "https://openai.com/index/how-we-measure-alignment": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-04"
+  },
   "https://openai.com/index/inside-the-codex-sandbox": {
     "first_seen": "2026-11-19"
   },
@@ -798,6 +842,10 @@
   },
   "https://openai.com/index/jiostar-vijay-seshadri": {
     "first_seen": "2026-11-12"
+  },
+  "https://openai.com/index/joint-statement-post-quantum-cryptography": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-04"
   },
   "https://openai.com/index/kuken": {
     "excluded": "low_score",
@@ -975,6 +1023,10 @@
   },
   "https://openai.com/index/terminal-x": {
     "first_seen": "2026-10-22"
+  },
+  "https://openai.com/index/the-demand-for-frontier-intelligence": {
+    "excluded": "policy_society",
+    "first_seen": "2026-12-04"
   },
   "https://openai.com/index/the-eus-next-chapter-in-ai-is-agentic": {
     "excluded": "policy_society",
