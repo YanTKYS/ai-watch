@@ -15,6 +15,12 @@
   "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot": {
     "first_seen": "2026-12-04"
   },
+  "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans": {
+    "first_seen": "2026-12-04"
+  },
+  "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available": {
+    "first_seen": "2026-12-04"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -477,6 +483,9 @@
   },
   "https://github.com/openai/codex/releases/tag/rust-v0.173.0": {
     "first_seen": "2026-12-03"
+  },
+  "https://github.com/openai/codex/releases/tag/rust-v0.174.0": {
+    "first_seen": "2026-12-04"
   },
   "https://openai.com/ads/blog/chatgpt-ads-increases-its-market-presence": {
     "excluded": "policy_society",
