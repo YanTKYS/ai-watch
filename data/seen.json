@@ -21,6 +21,12 @@
   "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available": {
     "first_seen": "2026-12-04"
   },
+  "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports": {
+    "first_seen": "2026-12-05"
+  },
+  "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases": {
+    "first_seen": "2026-12-05"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -438,6 +444,9 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.336": {
     "first_seen": "2026-12-04"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.337": {
+    "first_seen": "2026-12-05"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -564,6 +573,10 @@
   "https://openai.com/business/customer-stories/shield": {
     "excluded": "customer_story",
     "first_seen": "2026-11-14"
+  },
+  "https://openai.com/business/customer-stories/sierra-internal-ai-codex": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-05"
   },
   "https://openai.com/business/customer-stories/smart-biz-it-dots": {
     "excluded": "low_score",
@@ -733,6 +746,10 @@
   "https://openai.com/index/empowering-cyber-defenders": {
     "excluded": "low_score",
     "first_seen": "2026-10-22"
+  },
+  "https://openai.com/index/expanding-ai-access-california-government": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-05"
   },
   "https://openai.com/index/expanding-chatgpt-for-academic-researchers": {
     "excluded": "low_score",
