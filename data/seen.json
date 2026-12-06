@@ -873,6 +873,10 @@
     "excluded": "low_score",
     "first_seen": "2026-12-04"
   },
+  "https://openai.com/index/joint-statement-recent-advances-cryptography": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-06"
+  },
   "https://openai.com/index/kuken": {
     "excluded": "low_score",
     "first_seen": "2026-11-10"
