@@ -310,6 +310,9 @@
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.17.0": {
     "first_seen": "2026-12-04"
   },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0": {
+    "first_seen": "2026-12-08"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.2.0": {
     "first_seen": "2026-10-24",
     "grouped_into": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0"
@@ -446,6 +449,9 @@
   },
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.337": {
     "first_seen": "2026-12-05"
+  },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.339": {
+    "first_seen": "2026-12-08"
   },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
