@@ -90,6 +90,10 @@
   "https://deepmind.google/blog/introducing-gemini-4-neon": {
     "first_seen": "2026-11-19"
   },
+  "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-09"
+  },
   "https://deepmind.google/blog/on-device-ai-scam-detection-mddi": {
     "excluded": "policy_society",
     "first_seen": "2026-10-18"
@@ -453,6 +457,9 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.339": {
     "first_seen": "2026-12-08"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.340": {
+    "first_seen": "2026-12-09"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -501,6 +508,9 @@
   },
   "https://github.com/openai/codex/releases/tag/rust-v0.174.0": {
     "first_seen": "2026-12-04"
+  },
+  "https://github.com/openai/codex/releases/tag/rust-v0.175.0": {
+    "first_seen": "2026-12-09"
   },
   "https://openai.com/ads/blog/chatgpt-ads-increases-its-market-presence": {
     "excluded": "policy_society",
@@ -563,6 +573,10 @@
   },
   "https://openai.com/business/customer-stories/netomi-2026": {
     "first_seen": "2026-12-01"
+  },
+  "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-09"
   },
   "https://openai.com/business/customer-stories/pillsbury": {
     "excluded": "low_score",
@@ -917,6 +931,10 @@
     "excluded": "customer_story",
     "first_seen": "2026-11-06"
   },
+  "https://openai.com/index/millennium-expands-openai-access": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-09"
+  },
   "https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare": {
     "excluded": "customer_story",
     "first_seen": "2026-11-17"
@@ -1091,5 +1109,9 @@
   "https://openai.com/index/updated-model-spec": {
     "excluded": "low_score",
     "first_seen": "2026-10-30"
+  },
+  "https://openai.com/index/vulnerability-response-with-ai": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-09"
   }
 }
