@@ -27,6 +27,15 @@
   "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases": {
     "first_seen": "2026-12-05"
   },
+  "https://blog.github.com/changelog/2026-12-07-github-copilot-in-visual-studio-november-update-2": {
+    "first_seen": "2026-12-10"
+  },
+  "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app": {
+    "first_seen": "2026-12-10"
+  },
+  "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga": {
+    "first_seen": "2026-12-10"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -317,6 +326,9 @@
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0": {
     "first_seen": "2026-12-08"
   },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0": {
+    "first_seen": "2026-12-10"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.2.0": {
     "first_seen": "2026-10-24",
     "grouped_into": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0"
@@ -459,6 +471,9 @@
   },
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.340": {
     "first_seen": "2026-12-09"
+  },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.341": {
+    "first_seen": "2026-12-10"
   },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
@@ -827,6 +842,10 @@
     "excluded": "low_score",
     "first_seen": "2026-10-18"
   },
+  "https://openai.com/index/how-much-water-and-electricity-does-ai-use": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-10"
+  },
   "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast": {
     "excluded": "customer_story",
     "first_seen": "2026-11-20"
@@ -923,6 +942,10 @@
   "https://openai.com/index/managing-frontier-ai-risk": {
     "excluded": "low_score",
     "first_seen": "2026-11-19"
+  },
+  "https://openai.com/index/mazda-openai-automotive-design-astra": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-10"
   },
   "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science": {
     "first_seen": "2026-11-07"
@@ -1109,6 +1132,10 @@
   "https://openai.com/index/updated-model-spec": {
     "excluded": "low_score",
     "first_seen": "2026-10-30"
+  },
+  "https://openai.com/index/violence-interventions-in-chatgpt": {
+    "excluded": "partnership",
+    "first_seen": "2026-12-10"
   },
   "https://openai.com/index/vulnerability-response-with-ai": {
     "excluded": "low_score",
