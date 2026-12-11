@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
   "collection": {
-    "attempted_at": "2026-12-10T18:55:55+09:00",
-    "completed_at": "2026-12-10T18:55:57+09:00",
-    "last_all_success_at": "2026-12-10T18:55:57+09:00",
+    "attempted_at": "2026-12-11T20:06:35+09:00",
+    "completed_at": "2026-12-11T20:06:37+09:00",
+    "last_all_success_at": "2026-12-11T20:06:37+09:00",
     "result": "success",
-    "new_articles": 5,
+    "new_articles": 6,
     "feeds": [
       {
         "name": "OpenAI News",
         "status": "success",
-        "candidates": 3,
+        "candidates": 4,
         "adopted": 0
       },
       {
         "name": "Google DeepMind News",
         "status": "success",
-        "candidates": 0,
+        "candidates": 2,
         "adopted": 0
       },
       {
@@ -34,8 +34,8 @@
       {
         "name": "OpenAI Codex Releases",
         "status": "success",
-        "candidates": 0,
-        "adopted": 0
+        "candidates": 3,
+        "adopted": 1
       },
       {
         "name": "MCP Specification Releases",
@@ -50,12 +50,12 @@
         "adopted": 1
       }
     ],
-    "run_key": "48519648282:1"
+    "run_key": "48769923630:1"
   },
   "index": {
-    "checked_at": "2026-12-10T18:56:03+09:00",
+    "checked_at": "2026-12-11T20:06:43+09:00",
     "result": "success",
-    "last_success_at": "2026-12-10T18:56:03+09:00",
-    "for_collection": "2026-12-10T18:55:55+09:00"
+    "last_success_at": "2026-12-11T20:06:43+09:00",
+    "for_collection": "2026-12-11T20:06:35+09:00"
   }
 }

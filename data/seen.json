@@ -36,12 +36,29 @@
   "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga": {
     "first_seen": "2026-12-10"
   },
+  "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga": {
+    "first_seen": "2026-12-11"
+  },
+  "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga": {
+    "first_seen": "2026-12-11"
+  },
+  "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot": {
+    "first_seen": "2026-12-11"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
   },
+  "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-11"
+  },
   "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
     "first_seen": "2026-11-04"
+  },
+  "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-11"
   },
   "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease": {
     "excluded": "low_score",
@@ -333,6 +350,9 @@
     "first_seen": "2026-10-24",
     "grouped_into": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0"
   },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0": {
+    "first_seen": "2026-12-11"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0": {
     "first_seen": "2026-10-24"
   },
@@ -475,6 +495,9 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.341": {
     "first_seen": "2026-12-10"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.345": {
+    "first_seen": "2026-12-11"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -526,6 +549,17 @@
   },
   "https://github.com/openai/codex/releases/tag/rust-v0.175.0": {
     "first_seen": "2026-12-09"
+  },
+  "https://github.com/openai/codex/releases/tag/rust-v0.176.1": {
+    "first_seen": "2026-12-11",
+    "grouped_into": "https://github.com/openai/codex/releases/tag/rust-v0.177.1"
+  },
+  "https://github.com/openai/codex/releases/tag/rust-v0.177.0": {
+    "first_seen": "2026-12-11",
+    "grouped_into": "https://github.com/openai/codex/releases/tag/rust-v0.177.1"
+  },
+  "https://github.com/openai/codex/releases/tag/rust-v0.177.1": {
+    "first_seen": "2026-12-11"
   },
   "https://openai.com/ads/blog/chatgpt-ads-increases-its-market-presence": {
     "excluded": "policy_society",
@@ -842,6 +876,10 @@
     "excluded": "low_score",
     "first_seen": "2026-10-18"
   },
+  "https://openai.com/index/honoring-human-rights-defenders": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-11"
+  },
   "https://openai.com/index/how-much-water-and-electricity-does-ai-use": {
     "excluded": "customer_story",
     "first_seen": "2026-12-10"
@@ -896,6 +934,10 @@
   "https://openai.com/index/introducing-the-rosalind-academic-plan": {
     "excluded": "education_program",
     "first_seen": "2026-10-18"
+  },
+  "https://openai.com/index/investing-in-san-francisco-housing": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-11"
   },
   "https://openai.com/index/itau-generative-ai": {
     "excluded": "customer_story",
@@ -1021,6 +1063,10 @@
     "excluded": "customer_story",
     "first_seen": "2026-11-03"
   },
+  "https://openai.com/index/reconstructing-molecular-structures-with-ai": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-11"
+  },
   "https://openai.com/index/research-acceleration-jagged-frontier": {
     "excluded": "low_score",
     "first_seen": "2026-11-19"
@@ -1140,5 +1186,9 @@
   "https://openai.com/index/vulnerability-response-with-ai": {
     "excluded": "low_score",
     "first_seen": "2026-12-09"
+  },
+  "https://openai.com/policies/au-privacy-information": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-11"
   }
 }
