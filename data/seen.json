@@ -45,6 +45,12 @@
   "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot": {
     "first_seen": "2026-12-11"
   },
+  "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot": {
+    "first_seen": "2026-12-12"
+  },
+  "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga": {
+    "first_seen": "2026-12-12"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -67,6 +73,10 @@
   "https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types": {
     "excluded": "low_score",
     "first_seen": "2026-10-23"
+  },
+  "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-12"
   },
   "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research": {
     "excluded": "low_score",
@@ -498,6 +508,9 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.345": {
     "first_seen": "2026-12-11"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.346": {
+    "first_seen": "2026-12-12"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -561,6 +574,13 @@
   "https://github.com/openai/codex/releases/tag/rust-v0.177.1": {
     "first_seen": "2026-12-11"
   },
+  "https://github.com/openai/codex/releases/tag/rust-v0.177.2": {
+    "first_seen": "2026-12-12",
+    "grouped_into": "https://github.com/openai/codex/releases/tag/rust-v0.177.3"
+  },
+  "https://github.com/openai/codex/releases/tag/rust-v0.177.3": {
+    "first_seen": "2026-12-12"
+  },
   "https://openai.com/ads/blog/chatgpt-ads-increases-its-market-presence": {
     "excluded": "policy_society",
     "first_seen": "2026-11-18"
@@ -619,6 +639,10 @@
   "https://openai.com/business/customer-stories/momentic": {
     "excluded": "low_score",
     "first_seen": "2026-12-04"
+  },
+  "https://openai.com/business/customer-stories/mozilla-firefox-security": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-12"
   },
   "https://openai.com/business/customer-stories/netomi-2026": {
     "first_seen": "2026-12-01"
@@ -913,6 +937,9 @@
   },
   "https://openai.com/index/introducing-gpt-6-2-astra-sol": {
     "first_seen": "2026-11-18"
+  },
+  "https://openai.com/index/introducing-gpt-6-3-astra": {
+    "first_seen": "2026-12-12"
   },
   "https://openai.com/index/introducing-gpt-6-cyber": {
     "first_seen": "2026-11-06"
