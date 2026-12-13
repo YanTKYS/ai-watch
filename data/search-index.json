@@ -1,4 +1,6 @@
 [
+{"title":"Decision models in GitHub Copilot","url":"https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk","source":"blog.github.com","feed":"GitHub Changelog","published":"2026-12-13","retrieved":"2026-12-13","category":"AIコーディング"},
+{"title":"Codex 0.177.4","url":"https://github.com/openai/codex/releases/tag/rust-v0.177.4","source":"github.com","feed":"OpenAI Codex Releases","published":"2026-12-13","retrieved":"2026-12-13","category":"AIコーディング"},
 {"title":"Introducing GPT‑6.3 Astra","url":"https://openai.com/index/introducing-gpt-6-3-astra","source":"openai.com","feed":"OpenAI News","published":"2026-12-12","retrieved":"2026-12-12","category":"AIモデル"},
 {"title":"GPT-6.3 Astra in GitHub Copilot","url":"https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot","source":"blog.github.com","feed":"GitHub Changelog","published":"2026-12-12","retrieved":"2026-12-12","category":"AIコーディング"},
 {"title":"Improvements to GitHub Copilot usage reporting","url":"https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga","source":"blog.github.com","feed":"GitHub Changelog","published":"2026-12-12","retrieved":"2026-12-12","category":"AIコーディング"},

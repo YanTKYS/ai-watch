@@ -51,6 +51,9 @@
   "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga": {
     "first_seen": "2026-12-12"
   },
+  "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk": {
+    "first_seen": "2026-12-13"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -580,6 +583,9 @@
   },
   "https://github.com/openai/codex/releases/tag/rust-v0.177.3": {
     "first_seen": "2026-12-12"
+  },
+  "https://github.com/openai/codex/releases/tag/rust-v0.177.4": {
+    "first_seen": "2026-12-13"
   },
   "https://openai.com/ads/blog/chatgpt-ads-increases-its-market-presence": {
     "excluded": "policy_society",
