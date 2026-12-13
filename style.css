@@ -307,6 +307,16 @@ a:focus-visible, select:focus-visible, button:focus-visible, input:focus-visible
 }
 @media (min-width: 720px) {
   .controls { grid-template-columns: auto auto minmax(260px, 1fr); }
+  /* 広幅の日刊は従来の複数列カードを維持する（一覧性を優先）。所属は親見出しの節とカード群の左罫線（幹）で示し、
+     記事ごとの枝線は引かない。選ばれた記事はカード左の若葉色の太線で示す。 */
+  .category .cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    max-width: none;
+    border-left: var(--trunk) solid var(--branch);
+    padding-bottom: 0;
+  }
+  .category .card::before, .category .card::after { content: none; }
+  .category .card:target, .category .card.shared-target { border-left: 4px solid var(--leaf); }
 }
 @media (forced-colors: active) {
   .category-title::before, .category .card::before, .category .card::after, .branch-label::before { background: CanvasText; }
