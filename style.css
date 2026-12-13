@@ -14,6 +14,9 @@
   /* キーボードフォーカス: DADSの「黒い輪郭＋黄色」を参考にした二重表示。色だけに頼らず太さと間隔でも示す。 */
   --focus: #000000;
   --focus-halo: #ffd43d;
+  /* ガジュマルの枝: 深緑（親見出し・幹）と若葉色（選択中の枝）。文字・線とも背景に対して十分なコントラスト。 */
+  --branch: #255637;
+  --leaf: #4f8a34;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -29,6 +32,8 @@
     --error: #ff9e95;
     --focus: #ffd43d;
     --focus-halo: #000000;
+    --branch: #8ccaa0;
+    --leaf: #a6d96f;
   }
 }
 * { box-sizing: border-box; }
@@ -178,22 +183,46 @@ main.wrap { padding-top: 32px; padding-bottom: 72px; }
 .day[open] > .day-summary::before { transform: rotate(45deg); }
 .day-summary:hover { background: var(--band); }
 .day-title { display: flex; align-items: center; gap: 12px; min-width: 0; margin: 0; font: inherit; }
-.category { margin: 10px 0 24px; }
+.category { --indent: 24px; --trunk: 2px; --node: 14px; margin: 10px 0 24px; }
+/* 親（カテゴリ）見出しが分岐点。幹は記事カードの左の線で表し、各記事へ枝を伸ばす。 */
 .category-title {
+  display: flex; align-items: center; gap: 10px;
   margin: 0 0 12px;
-  padding-left: 10px;
-  border-left: 3px solid var(--text);
-  color: var(--text);
-  font-size: 1rem;
+  color: var(--branch);
+  font-size: 1.075rem;
   line-height: 1.5;
-  font-weight: 650;
+  font-weight: 700;
 }
-.category-title .count { margin-left: 12px; }
+.category-title::before {
+  content: "";
+  width: var(--node); height: var(--node); flex: none;
+  border-radius: 50%;
+  background: var(--branch);
+}
+.category-title .count { margin-left: 2px; } /* 補足は一段小さく（.count は .875rem） */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); /* 件数が少なくても列幅を保つ */
   gap: 12px;
 }
+/* 日刊では記事を1本の枝に縦へ積む。幹と枝は24px離し、同じ枝の項目は12pxずつ区切る。 */
+.category .cards {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 56rem;
+  margin-left: calc((var(--node) - var(--trunk)) / 2);
+  padding-left: var(--indent);
+}
+.category .card { position: relative; }
+.category .card::before, .category .card::after {
+  content: "";
+  position: absolute;
+  background: var(--branch);
+}
+.category .card::before { left: calc(-1 * var(--indent)); top: 22px; width: var(--indent); height: var(--trunk); } /* 枝 */
+.category .card::after { left: calc(-1 * var(--indent)); top: -12px; bottom: -12px; width: var(--trunk); } /* 幹 */
+.category .card:last-child::after { bottom: auto; height: calc(12px + 22px + var(--trunk)); }
+/* 共有リンクで選ばれた記事の枝は若葉色にして太くする（輪郭は既存の :target 表示のまま）。 */
+.category .card:target::before, .category .card.shared-target::before { background: var(--leaf); height: 4px; top: 21px; }
 .card {
   display: flex; flex-direction: column;
   height: 100%; min-width: 0;
@@ -271,9 +300,17 @@ a:focus-visible, select:focus-visible, button:focus-visible, input:focus-visible
   .site-header { padding: 20px 0; }
   .controls { gap: 8px 12px; }
   .card { padding: 14px; }
+  .category { --indent: 12px; --trunk: 1px; --node: 10px; }
+  .category-title { gap: 8px; }
+  .category .card::before { top: 22px; }
+  .category .card:target::before, .category .card.shared-target::before { height: 3px; top: 21px; }
 }
 @media (min-width: 720px) {
   .controls { grid-template-columns: auto auto minmax(260px, 1fr); }
+}
+@media (forced-colors: active) {
+  .category-title::before, .category .card::before, .category .card::after, .branch-label::before { background: CanvasText; }
+  .search-results .card { border-left-color: CanvasText; }
 }
 @media (prefers-reduced-motion: reduce) {
   .day-summary::before { transition: none; }
@@ -283,7 +320,20 @@ a:focus-visible, select:focus-visible, button:focus-visible, input:focus-visible
 .share { color: var(--accent); font-size: .875rem; text-underline-offset: 3px; }
 .share-help { margin: 0 0 12px; font-size: .875rem; color: var(--muted); }
 .share-help p { margin: 8px 0; }
-.card:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+.card:target, .card.shared-target { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* 横断検索: 並びは変えず、各記事に所属（取得日 › カテゴリ）を枝のラベルで添える。 */
+.search-results .card { border-left: 3px solid var(--branch); }
+.search-results .card:target, .search-results .card.shared-target { border-left-color: var(--leaf); }
+.branch-label {
+  order: -1; /* DOM上は見出しの後ろ（見出しがカードの先頭要素のまま）。見た目だけ先頭に置く。 */
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 8px;
+  color: var(--branch);
+  font-size: .875rem;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.branch-label::before { content: ""; width: 14px; height: 2px; flex: none; background: currentColor; }
 
 /* Source navigation and untrusted import documents share the existing palette. */
 [hidden] { display: none !important; }

@@ -168,6 +168,12 @@ function renderCard(item, withCategory, id = articleId(item.url)) {
     });
     bottom.appendChild(share);
   }
+  // 横断検索: 並びは変えず、所属する日付・カテゴリを枝のラベルで添える（読み上げは下の「取得日／カテゴリ」と重複するため隠す）。
+  if (withCategory && item.category) {
+    const branch = el("p", "branch-label", [item.retrieved, item.category].filter(Boolean).join(" › "));
+    branch.setAttribute("aria-hidden", "true");
+    card.appendChild(branch);
+  }
   const parts = [];
   if (item.retrieved) parts.push(`取得日: ${item.retrieved}`);
   if (withCategory && item.category) parts.push(`カテゴリ: ${item.category}`); // 検索結果のみ（日刊表示では見出し）
@@ -754,6 +760,7 @@ function moveToArticle() {
   }
   const day = card.closest("details");
   if (day) day.open = true;
+  card.className = card.className.split(" ").filter(c => c !== "shared-target").concat("shared-target").join(" "); // 選ばれた枝（若葉色）。:targetは動的描画では効かない場合がある
   card.firstChild.focus({ preventScroll: true });
   card.scrollIntoView({ block: "center" });
   announce("共有記事へ移動しました: " + card.firstChild.textContent);
