@@ -366,6 +366,9 @@
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0": {
     "first_seen": "2026-12-11"
   },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0": {
+    "first_seen": "2026-12-16"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0": {
     "first_seen": "2026-10-24"
   },
@@ -514,6 +517,9 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.346": {
     "first_seen": "2026-12-12"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.347": {
+    "first_seen": "2026-12-16"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -607,6 +613,10 @@
     "excluded": "customer_story",
     "first_seen": "2026-11-25"
   },
+  "https://openai.com/business/customer-stories/coderabbit-design-production-codex": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-16"
+  },
   "https://openai.com/business/customer-stories/godaddy": {
     "excluded": "customer_story",
     "first_seen": "2026-12-04"
@@ -642,6 +652,10 @@
     "excluded": "customer_story",
     "first_seen": "2026-12-04"
   },
+  "https://openai.com/business/customer-stories/mixi-codex": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-16"
+  },
   "https://openai.com/business/customer-stories/momentic": {
     "excluded": "low_score",
     "first_seen": "2026-12-04"
@@ -652,6 +666,9 @@
   },
   "https://openai.com/business/customer-stories/netomi-2026": {
     "first_seen": "2026-12-01"
+  },
+  "https://openai.com/business/customer-stories/ollive-ai-decisions-api": {
+    "first_seen": "2026-12-16"
   },
   "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex": {
     "excluded": "customer_story",
@@ -846,6 +863,10 @@
     "excluded": "low_score",
     "first_seen": "2026-10-22"
   },
+  "https://openai.com/index/enterprise-ai-in-2027": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-16"
+  },
   "https://openai.com/index/expanding-ai-access-california-government": {
     "excluded": "low_score",
     "first_seen": "2026-12-05"
@@ -972,6 +993,10 @@
     "excluded": "low_score",
     "first_seen": "2026-12-11"
   },
+  "https://openai.com/index/is-insurance-the-answer": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-16"
+  },
   "https://openai.com/index/itau-generative-ai": {
     "excluded": "customer_story",
     "first_seen": "2026-10-18"
@@ -1025,6 +1050,10 @@
   "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science": {
     "first_seen": "2026-11-07"
   },
+  "https://openai.com/index/meet-skydive": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-16"
+  },
   "https://openai.com/index/merge-builds-with-openai": {
     "excluded": "customer_story",
     "first_seen": "2026-11-06"
@@ -1036,6 +1065,10 @@
   "https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare": {
     "excluded": "customer_story",
     "first_seen": "2026-11-17"
+  },
+  "https://openai.com/index/norad-tracks-santa-2026": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-16"
   },
   "https://openai.com/index/openai-aws-reinvent-2026": {
     "excluded": "partnership",
@@ -1091,6 +1124,10 @@
   "https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai": {
     "excluded": "low_score",
     "first_seen": "2026-11-03"
+  },
+  "https://openai.com/index/preserving-human-understanding": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-16"
   },
   "https://openai.com/index/qodo-codex-plugin": {
     "excluded": "customer_story",
