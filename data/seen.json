@@ -69,6 +69,19 @@
   "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot": {
     "first_seen": "2026-12-16"
   },
+  "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api": {
+    "first_seen": "2026-12-17"
+  },
+  "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-17"
+  },
+  "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga": {
+    "first_seen": "2026-12-17"
+  },
+  "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview": {
+    "first_seen": "2026-12-17"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -76,6 +89,10 @@
   "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio": {
     "excluded": "low_score",
     "first_seen": "2026-12-11"
+  },
+  "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-17"
   },
   "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
     "first_seen": "2026-11-04"
@@ -150,6 +167,9 @@
   },
   "https://deepmind.google/blog/introducing-gemini-4-neon": {
     "first_seen": "2026-11-19"
+  },
+  "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1": {
+    "first_seen": "2026-12-17"
   },
   "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production": {
     "excluded": "low_score",
@@ -395,6 +415,9 @@
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0": {
     "first_seen": "2026-12-16"
   },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0": {
+    "first_seen": "2026-12-17"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0": {
     "first_seen": "2026-10-24"
   },
@@ -549,6 +572,17 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.348": {
     "first_seen": "2026-12-16"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.349": {
+    "first_seen": "2026-12-17"
+  },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.350": {
+    "excluded": "fixes_only",
+    "first_seen": "2026-12-17"
+  },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.351": {
+    "excluded": "fixes_only",
+    "first_seen": "2026-12-17"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -641,6 +675,10 @@
     "excluded": "customer_story",
     "first_seen": "2026-11-13"
   },
+  "https://openai.com/business/customer-stories/brex-daybreak-security-reviews": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-17"
+  },
   "https://openai.com/business/customer-stories/clay-plugins-openai": {
     "excluded": "customer_story",
     "first_seen": "2026-11-25"
@@ -648,6 +686,10 @@
   "https://openai.com/business/customer-stories/coderabbit-design-production-codex": {
     "excluded": "customer_story",
     "first_seen": "2026-12-16"
+  },
+  "https://openai.com/business/customer-stories/deutsche-telekom-iaw": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-17"
   },
   "https://openai.com/business/customer-stories/godaddy": {
     "excluded": "customer_story",
