@@ -82,6 +82,15 @@
   "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview": {
     "first_seen": "2026-12-17"
   },
+  "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga": {
+    "first_seen": "2026-12-18"
+  },
+  "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server": {
+    "first_seen": "2026-12-18"
+  },
+  "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles": {
+    "first_seen": "2026-12-18"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -583,6 +592,9 @@
     "excluded": "fixes_only",
     "first_seen": "2026-12-17"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.352": {
+    "first_seen": "2026-12-18"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -658,6 +670,9 @@
   },
   "https://github.com/openai/codex/releases/tag/rust-v0.178.0": {
     "first_seen": "2026-12-16"
+  },
+  "https://github.com/openai/codex/releases/tag/rust-v0.179.0": {
+    "first_seen": "2026-12-18"
   },
   "https://openai.com/ads/blog/chatgpt-ads-increases-its-market-presence": {
     "excluded": "policy_society",
@@ -747,6 +762,10 @@
   },
   "https://openai.com/business/customer-stories/ollive-ai-decisions-api": {
     "first_seen": "2026-12-16"
+  },
+  "https://openai.com/business/customer-stories/perfectted": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-18"
   },
   "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex": {
     "excluded": "customer_story",
@@ -980,6 +999,10 @@
   "https://openai.com/index/gilbert-tobin-sam-nickless": {
     "excluded": "low_score",
     "first_seen": "2026-11-12"
+  },
+  "https://openai.com/index/global-post-election-report": {
+    "excluded": "policy_society",
+    "first_seen": "2026-12-18"
   },
   "https://openai.com/index/gpt-6-1-sol-coderabbit-code-security": {
     "first_seen": "2026-10-27"

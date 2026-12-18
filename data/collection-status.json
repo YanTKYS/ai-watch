@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "collection": {
-    "attempted_at": "2026-12-17T10:54:02+09:00",
-    "completed_at": "2026-12-17T10:54:04+09:00",
-    "last_all_success_at": "2026-12-17T10:54:04+09:00",
+    "attempted_at": "2026-12-18T09:57:37+09:00",
+    "completed_at": "2026-12-18T09:57:39+09:00",
+    "last_all_success_at": "2026-12-18T09:57:39+09:00",
     "result": "success",
-    "new_articles": 6,
+    "new_articles": 5,
     "feeds": [
       {
         "name": "OpenAI News",
@@ -16,26 +16,26 @@
       {
         "name": "Google DeepMind News",
         "status": "success",
-        "candidates": 2,
-        "adopted": 1
+        "candidates": 0,
+        "adopted": 0
       },
       {
         "name": "GitHub Changelog",
         "status": "success",
-        "candidates": 4,
+        "candidates": 3,
         "adopted": 3
       },
       {
         "name": "Claude Code Releases",
         "status": "success",
-        "candidates": 3,
+        "candidates": 1,
         "adopted": 1
       },
       {
         "name": "OpenAI Codex Releases",
         "status": "success",
-        "candidates": 0,
-        "adopted": 0
+        "candidates": 1,
+        "adopted": 1
       },
       {
         "name": "MCP Specification Releases",
@@ -46,16 +46,16 @@
       {
         "name": "Anthropic SDK Releases",
         "status": "success",
-        "candidates": 1,
-        "adopted": 1
+        "candidates": 0,
+        "adopted": 0
       }
     ],
-    "run_key": "49954621607:1"
+    "run_key": "50196976136:1"
   },
   "index": {
-    "checked_at": "2026-12-17T10:54:10+09:00",
+    "checked_at": "2026-12-18T09:57:45+09:00",
     "result": "success",
-    "last_success_at": "2026-12-17T10:54:10+09:00",
-    "for_collection": "2026-12-17T10:54:02+09:00"
+    "last_success_at": "2026-12-18T09:57:45+09:00",
+    "for_collection": "2026-12-18T09:57:37+09:00"
   }
 }
