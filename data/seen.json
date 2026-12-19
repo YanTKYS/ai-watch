@@ -85,11 +85,28 @@
   "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga": {
     "first_seen": "2026-12-18"
   },
+  "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics": {
+    "first_seen": "2026-12-19"
+  },
   "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server": {
     "first_seen": "2026-12-18"
   },
   "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles": {
     "first_seen": "2026-12-18"
+  },
+  "https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-19"
+  },
+  "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot": {
+    "first_seen": "2026-12-19"
+  },
+  "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026": {
+    "first_seen": "2026-12-19"
+  },
+  "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga": {
+    "excluded": "policy_society",
+    "first_seen": "2026-12-19"
   },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
@@ -427,6 +444,9 @@
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0": {
     "first_seen": "2026-12-17"
   },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0": {
+    "first_seen": "2026-12-19"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0": {
     "first_seen": "2026-10-24"
   },
@@ -595,6 +615,9 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.352": {
     "first_seen": "2026-12-18"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.353": {
+    "first_seen": "2026-12-19"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -686,6 +709,10 @@
     "excluded": "low_score",
     "first_seen": "2026-11-06"
   },
+  "https://openai.com/business/customer-stories/abundance-wealth-counselors": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-19"
+  },
   "https://openai.com/business/customer-stories/amplitude": {
     "excluded": "customer_story",
     "first_seen": "2026-11-13"
@@ -774,6 +801,9 @@
   "https://openai.com/business/customer-stories/pillsbury": {
     "excluded": "low_score",
     "first_seen": "2026-12-04"
+  },
+  "https://openai.com/business/customer-stories/qodo": {
+    "first_seen": "2026-12-19"
   },
   "https://openai.com/business/customer-stories/revolut": {
     "excluded": "customer_story",
@@ -988,6 +1018,9 @@
     "excluded": "customer_story",
     "first_seen": "2026-10-27"
   },
+  "https://openai.com/index/faster-inference-with-etched": {
+    "first_seen": "2026-12-19"
+  },
   "https://openai.com/index/forward-deployed-engineering-means": {
     "excluded": "low_score",
     "first_seen": "2026-10-24"
@@ -1044,6 +1077,10 @@
     "excluded": "customer_story",
     "first_seen": "2026-11-20"
   },
+  "https://openai.com/index/how-we-built-intelligent-ui": {
+    "excluded": "customer_story",
+    "first_seen": "2026-12-19"
+  },
   "https://openai.com/index/how-we-detect-frontier-model-misalignment": {
     "excluded": "customer_story",
     "first_seen": "2026-10-30"
@@ -1051,6 +1088,9 @@
   "https://openai.com/index/how-we-measure-alignment": {
     "excluded": "customer_story",
     "first_seen": "2026-12-04"
+  },
+  "https://openai.com/index/human-oversight-of-ai-research": {
+    "first_seen": "2026-12-19"
   },
   "https://openai.com/index/inside-the-codex-sandbox": {
     "first_seen": "2026-11-19"
@@ -1075,6 +1115,9 @@
   },
   "https://openai.com/index/introducing-gpt-6-cyber": {
     "first_seen": "2026-11-06"
+  },
+  "https://openai.com/index/introducing-gpt-live-1-2": {
+    "first_seen": "2026-12-19"
   },
   "https://openai.com/index/introducing-images-2-6": {
     "first_seen": "2026-11-05"
@@ -1147,6 +1190,10 @@
   "https://openai.com/index/managing-frontier-ai-risk": {
     "excluded": "low_score",
     "first_seen": "2026-11-19"
+  },
+  "https://openai.com/index/market-beyond-your-means": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-19"
   },
   "https://openai.com/index/mazda-openai-automotive-design-astra": {
     "excluded": "customer_story",
