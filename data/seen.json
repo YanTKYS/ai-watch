@@ -108,6 +108,12 @@
     "excluded": "policy_society",
     "first_seen": "2026-12-19"
   },
+  "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot": {
+    "first_seen": "2026-12-22"
+  },
+  "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot": {
+    "first_seen": "2026-12-22"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -447,6 +453,9 @@
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0": {
     "first_seen": "2026-12-19"
   },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0": {
+    "first_seen": "2026-12-22"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0": {
     "first_seen": "2026-10-24"
   },
@@ -618,6 +627,9 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.353": {
     "first_seen": "2026-12-19"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.354": {
+    "first_seen": "2026-12-22"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -743,6 +755,9 @@
   },
   "https://openai.com/business/customer-stories/hebbia": {
     "first_seen": "2026-11-21"
+  },
+  "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra": {
+    "first_seen": "2026-12-22"
   },
   "https://openai.com/business/customer-stories/holiday-extras-dots": {
     "excluded": "low_score",
@@ -1043,6 +1058,9 @@
   "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities": {
     "first_seen": "2026-11-25"
   },
+  "https://openai.com/index/gpt-ada-physics": {
+    "first_seen": "2026-12-22"
+  },
   "https://openai.com/index/greptile-code-review-codex-astra": {
     "first_seen": "2026-10-27"
   },
@@ -1109,6 +1127,9 @@
   },
   "https://openai.com/index/introducing-gpt-6-2-astra-sol": {
     "first_seen": "2026-11-18"
+  },
+  "https://openai.com/index/introducing-gpt-6-2-cyber": {
+    "first_seen": "2026-12-22"
   },
   "https://openai.com/index/introducing-gpt-6-3-astra": {
     "first_seen": "2026-12-12"
@@ -1217,6 +1238,10 @@
   "https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare": {
     "excluded": "customer_story",
     "first_seen": "2026-11-17"
+  },
+  "https://openai.com/index/next-generation-game-development": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-22"
   },
   "https://openai.com/index/norad-tracks-santa-2026": {
     "excluded": "low_score",
@@ -1408,6 +1433,9 @@
   "https://openai.com/index/violence-interventions-in-chatgpt": {
     "excluded": "partnership",
     "first_seen": "2026-12-10"
+  },
+  "https://openai.com/index/voyager": {
+    "first_seen": "2026-12-22"
   },
   "https://openai.com/index/vulnerability-response-with-ai": {
     "excluded": "low_score",
