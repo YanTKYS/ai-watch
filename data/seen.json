@@ -141,6 +141,9 @@
     "excluded": "low_score",
     "first_seen": "2026-10-23"
   },
+  "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents": {
+    "first_seen": "2026-12-23"
+  },
   "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion": {
     "excluded": "low_score",
     "first_seen": "2026-12-12"
@@ -456,6 +459,9 @@
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0": {
     "first_seen": "2026-12-22"
   },
+  "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0": {
+    "first_seen": "2026-12-23"
+  },
   "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.3.0": {
     "first_seen": "2026-10-24"
   },
@@ -630,6 +636,14 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.354": {
     "first_seen": "2026-12-22"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.355": {
+    "excluded": "fixes_only",
+    "first_seen": "2026-12-23"
+  },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.356": {
+    "excluded": "fixes_only",
+    "first_seen": "2026-12-23"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -708,6 +722,9 @@
   },
   "https://github.com/openai/codex/releases/tag/rust-v0.179.0": {
     "first_seen": "2026-12-18"
+  },
+  "https://github.com/openai/codex/releases/tag/rust-v0.180.0": {
+    "first_seen": "2026-12-23"
   },
   "https://openai.com/ads/blog/chatgpt-ads-increases-its-market-presence": {
     "excluded": "policy_society",
@@ -934,6 +951,9 @@
   "https://openai.com/index/chatgpt-expanding-world-of-work": {
     "excluded": "policy_society",
     "first_seen": "2026-10-27"
+  },
+  "https://openai.com/index/chatgpt-financial-services-updates": {
+    "first_seen": "2026-12-23"
   },
   "https://openai.com/index/chatgpt-plus-for-veterans": {
     "excluded": "low_score",
@@ -1263,6 +1283,10 @@
     "excluded": "partnership",
     "first_seen": "2026-10-24"
   },
+  "https://openai.com/index/openai-safety-cases-update": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-23"
+  },
   "https://openai.com/index/openai-servicenow-partnership-expansion": {
     "excluded": "partnership",
     "first_seen": "2026-10-29"
@@ -1274,6 +1298,10 @@
   "https://openai.com/index/openai-to-acquire-pierre": {
     "excluded": "low_score",
     "first_seen": "2026-11-05"
+  },
+  "https://openai.com/index/opening-an-openai-office-in-canada": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-23"
   },
   "https://openai.com/index/oracle-apps-in-chatgpt": {
     "excluded": "partnership",
