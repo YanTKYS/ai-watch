@@ -644,6 +644,10 @@
     "excluded": "fixes_only",
     "first_seen": "2026-12-23"
   },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.357": {
+    "excluded": "fixes_only",
+    "first_seen": "2026-12-24"
+  },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
   },
@@ -904,6 +908,10 @@
   },
   "https://openai.com/index/anima": {
     "first_seen": "2026-10-28"
+  },
+  "https://openai.com/index/animating-worlds": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-24"
   },
   "https://openai.com/index/astra-law-6-2": {
     "excluded": "low_score",
