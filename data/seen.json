@@ -114,6 +114,9 @@
   "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot": {
     "first_seen": "2026-12-22"
   },
+  "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains": {
+    "first_seen": "2026-12-25"
+  },
   "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
@@ -647,6 +650,9 @@
   "https://github.com/anthropics/claude-code/releases/tag/v2.1.357": {
     "excluded": "fixes_only",
     "first_seen": "2026-12-24"
+  },
+  "https://github.com/anthropics/claude-code/releases/tag/v2.1.358": {
+    "first_seen": "2026-12-25"
   },
   "https://github.com/openai/codex/releases/tag/libcap-v2.75": {
     "first_seen": "2026-11-04"
@@ -1418,6 +1424,10 @@
   "https://openai.com/index/sullivan-cromwell": {
     "excluded": "low_score",
     "first_seen": "2026-10-18"
+  },
+  "https://openai.com/index/surprising-agent-behavior-in-eim1": {
+    "excluded": "low_score",
+    "first_seen": "2026-12-25"
   },
   "https://openai.com/index/teaching-students-to-think-and-learn-through-questions": {
     "excluded": "education_program",
