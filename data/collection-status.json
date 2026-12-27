@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "collection": {
-    "attempted_at": "2026-12-26T10:40:26+09:00",
-    "completed_at": "2026-12-26T10:40:27+09:00",
-    "last_all_success_at": "2026-12-26T10:40:27+09:00",
+    "attempted_at": "2026-12-27T10:00:22+09:00",
+    "completed_at": "2026-12-27T10:00:23+09:00",
+    "last_all_success_at": "2026-12-27T10:00:23+09:00",
     "result": "success",
     "new_articles": 0,
     "feeds": [
@@ -50,12 +50,12 @@
         "adopted": 0
       }
     ],
-    "run_key": "51878847913:1"
+    "run_key": "52035004426:1"
   },
   "index": {
-    "checked_at": "2026-12-26T10:40:33+09:00",
+    "checked_at": "2026-12-27T10:00:28+09:00",
     "result": "success",
-    "last_success_at": "2026-12-26T10:40:33+09:00",
-    "for_collection": "2026-12-26T10:40:26+09:00"
+    "last_success_at": "2026-12-27T10:00:28+09:00",
+    "for_collection": "2026-12-27T10:00:22+09:00"
   }
 }
