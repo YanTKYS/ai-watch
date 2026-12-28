@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "collection": {
-    "attempted_at": "2026-12-27T10:00:22+09:00",
-    "completed_at": "2026-12-27T10:00:23+09:00",
-    "last_all_success_at": "2026-12-27T10:00:23+09:00",
+    "attempted_at": "2026-12-28T10:37:27+09:00",
+    "completed_at": "2026-12-28T10:37:29+09:00",
+    "last_all_success_at": "2026-12-28T10:37:29+09:00",
     "result": "success",
     "new_articles": 0,
     "feeds": [
@@ -16,7 +16,7 @@
       {
         "name": "Google DeepMind News",
         "status": "success",
-        "candidates": 0,
+        "candidates": 1,
         "adopted": 0
       },
       {
@@ -50,12 +50,12 @@
         "adopted": 0
       }
     ],
-    "run_key": "52035004426:1"
+    "run_key": "52203516940:1"
   },
   "index": {
-    "checked_at": "2026-12-27T10:00:28+09:00",
+    "checked_at": "2026-12-28T10:37:35+09:00",
     "result": "success",
-    "last_success_at": "2026-12-27T10:00:28+09:00",
-    "for_collection": "2026-12-27T10:00:22+09:00"
+    "last_success_at": "2026-12-28T10:37:35+09:00",
+    "for_collection": "2026-12-28T10:37:27+09:00"
   }
 }
