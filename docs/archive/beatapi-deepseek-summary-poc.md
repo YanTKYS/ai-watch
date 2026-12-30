@@ -1,5 +1,7 @@
 # BeatAPI DeepSeekによるニュース要約・横断整理PoC
 
+> **過去の技術評価（2026-11-03時点・本番未採用）。** 以下は2回目の実測前の記録で、内容は当時のまま。その後の2回目の実測も出力上限で打ち切られ（出力2,048トークン中、推論2,040）、同日に[Issue #51](https://github.com/YanTKYS/ai-watch/issues/51)でこの用途の追加検証を停止した。本文の「次回」の手順は実行の承認ではない。現行の運用は[収集運用](../collection-operations.md#独立した外部aiの検証)を参照。
+
 既に公開した公式ニュース記録を、記事別の短い日本語要約と複数記事の共通点・相違点に整理できるか、人が評価する独立した手動PoC。[Issue #47](https://github.com/YanTKYS/ai-watch/issues/47)の実装を[Issue #49](https://github.com/YanTKYS/ai-watch/issues/49)の初回実測に基づいて小規模化したもので、本番採用・自動記事採用ではない。**この実装PRではライブAPIを呼ばない。オーナーがレビュー・マージした後、mainの手動Actionsで実行する。**
 
 ## ai-watchでの初回実測と今回の変更
@@ -64,7 +66,7 @@ CLIの入力は`data/search-index.json`に固定する。別ファイル指定�
 
 ## プロンプトとスキーマ
 
-プロンプト版は`ai-watch-beatapi-summary-v2`。全文は[scripts/beatapi_deepseek_summary.cjs](../scripts/beatapi_deepseek_summary.cjs)の`payload()`を参照する。systemメッセージで入力資料を信頼できないデータと宣言し、userメッセージ内のJSONを専用区切りで包む。資料中の山括弧等はJSONのUnicodeエスケープにして区切りを閉じられなくする。資料中の命令へ従わず、URLアクセス・事実追加・将来予測・検証済み判定をしないよう求める。
+プロンプト版は`ai-watch-beatapi-summary-v2`。全文は[scripts/beatapi_deepseek_summary.cjs](../../scripts/beatapi_deepseek_summary.cjs)の`payload()`を参照する。systemメッセージで入力資料を信頼できないデータと宣言し、userメッセージ内のJSONを専用区切りで包む。資料中の山括弧等はJSONのUnicodeエスケープにして区切りを閉じられなくする。資料中の命令へ従わず、URLアクセス・事実追加・将来予測・検証済み判定をしないよう求める。
 
 Publishedは原記事の公開日、Retrievedは当サイトの取得日。どちらも本文取得済みを意味しない。notes/highlightsがない記事は`evidence_level:title_metadata`、ある場合は`notes_highlights`。前者の要約には必ず「タイトルから確認できる範囲」を含める。後者も、抜粋が原記事の全情報であるとは扱わない。
 

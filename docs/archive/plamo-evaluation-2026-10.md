@@ -1,5 +1,7 @@
 # PLaMo Web検索API 検証総括（2026年10月）
 
+> **過去の技術評価（2026-10-28時点・本番採用見送り）。** 内容は当時のまま。手動検証の仕様は[PLaMoの独立検証](../plamo-probe.md)を参照。
+
 - 検証日：2026年10月28日（日本時間）
 - リポジトリ：[YanTKYS/ai-watch](https://github.com/YanTKYS/ai-watch)
 - 検証方式：本番収集と独立したGitHub Actionsの手動ワークフロー。各実行はAPIリクエスト最大1件、再試行なし。
@@ -78,4 +80,4 @@
 
 - [初期検証実装 PR #33](https://github.com/YanTKYS/ai-watch/pull/33)
 - [改善 Issue #34](https://github.com/YanTKYS/ai-watch/issues/34) / [改善 PR #35](https://github.com/YanTKYS/ai-watch/pull/35)
-- [PLaMo独立検証の仕様・操作手順](plamo-probe.md)
+- [PLaMo独立検証の仕様・操作手順](../plamo-probe.md)
