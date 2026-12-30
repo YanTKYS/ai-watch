@@ -51,6 +51,22 @@ def normalize_url(url: object) -> str | None:
     return urllib.parse.urlunsplit((scheme, host, path, query, ""))
 
 
+# GitHub Changelog の記事URLは 2026-12-03 の収集分から github.blog ではなく blog.github.com になった（パスは同じ）。
+CHANGELOG_HOSTS = ("github.blog", "blog.github.com")
+_CHANGELOG_ARTICLE_RE = re.compile(r"/changelog/\d{4}-\d{2}-\d{2}-[^/]+")
+
+
+def same_article_urls(url: str) -> list[str]:
+    """同じ記事を指す既知のURL（先頭は url 自身）。url は normalize_url 済みのもの。
+
+    GitHub Changelog の記事パスだけ、もう一方のホストのURLを加える。それ以外のホスト・パスは同一視しない。
+    """
+    parts = urllib.parse.urlsplit(url)
+    if parts.netloc not in CHANGELOG_HOSTS or not _CHANGELOG_ARTICLE_RE.fullmatch(parts.path):
+        return [url]
+    return [url, *(urllib.parse.urlunsplit(parts._replace(netloc=h)) for h in CHANGELOG_HOSTS if h != parts.netloc)]
+
+
 def domain_of(url: str) -> str:
     return urllib.parse.urlsplit(url).hostname or ""
 

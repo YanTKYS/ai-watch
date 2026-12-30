@@ -95,6 +95,14 @@ test('URLs must match official feeds and cannot contain credentials, hidden cont
     assert.equal(P.sourceURL(url, 'OpenAI News', KEY), null);
   }
   assert(P.sourceURL('https://github.com/openai/codex/releases/tag/v1', 'OpenAI Codex Releases'));
+  for (const host of ['github.blog', 'blog.github.com']) {
+    const url = `https://${host}/changelog/2026-12-01-a`;
+    assert.equal(P.sourceURL(url, 'GitHub Changelog').original, url); assert.equal(P.sourceURL(url, 'OpenAI News'), null);
+  }
+  for (const url of ['https://blog.github.com/news/a', 'https://blog.github.com.evil.example/changelog/a', 'https://github.com/changelog/a'])
+    assert.equal(P.sourceURL(url, 'GitHub Changelog'), null);
+  const both = ['github.blog', 'blog.github.com'].map(h => article(1, { feed: 'GitHub Changelog', url: `https://${h}/changelog/2026-12-01-a` }));
+  assert.equal(P.selectInput(bytes(both)).snapshot.eligible_unique, 1);
 });
 test('known keys and credential-like strings in whitelisted input are not sent or reported', async () => {
   for (const value of [KEY, encodeURIComponent(KEY), Buffer.from(KEY).toString('base64'), 'Authorization: Bearer secret-value', 'api_key=secret-value']) {

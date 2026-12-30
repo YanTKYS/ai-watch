@@ -12,7 +12,7 @@ from helpers import ROOT, SECRET, Base, FakeResponse, atom, block_network, colle
 import feeds  # noqa: E402
 import search_index  # noqa: E402
 import selection  # noqa: E402
-from common import normalize_url  # noqa: E402
+from common import normalize_url, same_article_urls  # noqa: E402
 
 import yaml  # noqa: E402
 
@@ -41,6 +41,16 @@ class UrlAndText(unittest.TestCase):
         self.assertIsNone(n("javascript:alert(1)"))
         self.assertIsNone(n("https://example.jp:99999/"))
         self.assertIsNone(n(None))
+
+    def test_changelog_hosts_are_equivalent_only_for_article_paths(self):
+        old, new = ("https://%s/changelog/2026-11-30-a" % h for h in ("github.blog", "blog.github.com"))
+        self.assertEqual(same_article_urls(old), [old, new])
+        self.assertEqual(same_article_urls(new), [new, old])
+        self.assertEqual(normalize_url(new + "/?utm_source=x#f"), new)  # 正規化ではホストを書き換えない
+        for url in ("https://github.blog/2026-11-30-a", "https://blog.github.com/changelog/feed", "https://github.blog/changelog/2026-11-30-a/b",
+                    "https://blog.github.com.evil.example/changelog/2026-11-30-a", "https://github.com/changelog/2026-11-30-a",
+                    "https://github.blog:8443/changelog/2026-11-30-a", "https://openai.com/index/a"):
+            self.assertEqual(same_article_urls(url), [url])
 
 
 class FeedParsing(unittest.TestCase):

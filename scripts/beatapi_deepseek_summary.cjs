@@ -21,7 +21,7 @@ const COMPLETION_DETAILS = Object.freeze(['reasoning_tokens', 'text_tokens', 'au
 const FEEDS = Object.freeze({
   'OpenAI News': ['openai.com', '/'],
   'Google DeepMind News': ['deepmind.google', '/blog/'],
-  'GitHub Changelog': ['github.blog', '/changelog/'],
+  'GitHub Changelog': [['github.blog', 'blog.github.com'], '/changelog/'],
   'Claude Code Releases': ['github.com', '/anthropics/claude-code/releases/'],
   'OpenAI Codex Releases': ['github.com', '/openai/codex/releases/'],
   'MCP Specification Releases': ['github.com', '/modelcontextprotocol/modelcontextprotocol/releases/'],
@@ -56,9 +56,10 @@ function sourceURL(value, feed, key) {
     const u = new URL(value), allowed = FEEDS[feed];
     const decoded = decodeURIComponent(decodeURIComponent(value));
     if (!allowed || !['https:', 'http:'].includes(u.protocol) || u.username || u.password || u.port
-        || u.hostname !== allowed[0] || !u.pathname.startsWith(allowed[1]) || secretLike(decoded, key)
+        || ![allowed[0]].flat().includes(u.hostname) || !u.pathname.startsWith(allowed[1]) || secretLike(decoded, key)
         || [...u.searchParams.keys()].some(k => /^(?:token|access_token|api_key|apikey|key|secret|signature|sig|password|authorization)$/i.test(k))) return null;
     const canonical = new URL(u); canonical.hash = '';
+    if (Array.isArray(allowed[0])) canonical.hostname = allowed[0][0]; // 同じ記事の新旧ホストを1件に数える
     return { original: value, canonical: canonical.href, host: u.hostname };
   } catch { return null; }
 }

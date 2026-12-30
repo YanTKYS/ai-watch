@@ -1,7 +1,8 @@
 """公式の情報源（RSS 2.0 / Atom。GitHub Releases の releases.atom を含む）を取得・解析する。
 
 - 1フィードにつきHTTPリクエストは1回（リトライ・ページングなし）。失敗したフィードは飛ばして続行する。
-- 保存するのはタイトル・URL・公開日だけ。説明文・リリースノート・カテゴリは選定（selection.py）にだけ使い、保存しない。
+- 保存するのはタイトル・URL・公開日と、リリースの項目数・短い原文の抜粋・各リリースへのリンク（collect.py）。
+  説明文・リリースノートの全文とフィードのカテゴリは選定・抜粋（selection.py）にだけ使い、保存しない。
 - DOCTYPE・ENTITY を含むXMLは解析しない（外部実体・実体展開の対策）。
 - Content-Encoding: gzip のレスポンスは、標準ライブラリ（zlib）で展開してから解析する。
   圧縮データ・展開後データのそれぞれにサイズ上限を設ける。
@@ -67,7 +68,7 @@ class Entry:
     url: str
     published: str  # YYYY-MM-DD（日本時間）
     summary: str = ""  # 説明文（RSS description / Atom summary）。選定にだけ使う
-    content: str = ""  # 本文・リリースノート（HTMLのまま）。リリースの選定にだけ使う
+    content: str = ""  # 本文・リリースノート（HTMLのまま）。リリースの選定と抜粋にだけ使う
     categories: list[str] = field(default_factory=list)  # フィードが付けたカテゴリ
 
 

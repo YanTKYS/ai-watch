@@ -118,6 +118,45 @@ class NewsCollection(Base):
         self.assertEqual(json.loads(self.seen.read_text())['https://github.blog/changelog/example-5']['first_seen'], '2026-10-24')
         self.assertEqual(self.brave_calls(), [])
 
+    def test_changelog_host_change_keeps_adopted_excluded_and_reconsider_meaning(self):
+        url = lambda host, slug: f'https://{host}/changelog/2026-12-01-{slug}'
+        old, new = 'github.blog', 'blog.github.com'
+        adopted, rejected = 'Copilot model policy API for enterprise', 'Industry comparisons in the Copilot impact dashboard'
+        entry = lambda title, host, slug: (title, url(host, slug), '2026-12-01')
+
+        def run(*entries, seen=None, day='2026-12-03', reconsider=False):
+            self.feed_titles([])
+            self.feeds['https://github.blog/changelog/feed/'] = rss(*entries)
+            if seen is not None:
+                self.seen.parent.mkdir(parents=True, exist_ok=True)
+                self.seen.write_text(json.dumps(seen))
+            code, out, err = self.run_collect(today=day, skip_brave=True, reconsider_excluded=reconsider)
+            self.assertEqual(code, 0, err)
+            return out, json.loads(self.seen.read_text()) if self.seen.exists() else {}
+
+        # 旧URLで採用・除外済みなら、新URLで配信されても重複（逆向きも同じ）。採用済みは再評価でも戻らない
+        for before, after in ((old, new), (new, old)):
+            history = {url(before, 'a'): {'first_seen': '2026-12-01'},
+                       url(before, 'b'): {'first_seen': '2026-12-01', 'excluded': 'adoption_reporting'}}
+            feed = [entry(adopted, after, 'a'), entry(rejected, after, 'b')]
+            out, seen = run(*feed, seen=history)
+            self.assertIn('duplicate items: 2', out)
+            self.assertEqual(seen, history)
+            out, seen = run(*feed, reconsider=True)  # 再評価で不採用のままなら、既存の記録とfirst_seenを保つ
+            self.assertIn('new items: 0', out)
+            self.assertEqual(seen, history)
+        # 両方のURLが混在する場合は、採用済みを優先する
+        mixed = {url(old, 'a'): {'first_seen': '2026-12-01', 'excluded': 'low_score'}, url(new, 'a'): {'first_seen': '2026-12-02'}}
+        for host in (old, new):
+            self.assertEqual(run(entry(adopted, host, 'a'), seen=mixed, reconsider=True)[1], mixed)
+        # 再評価で採用したら不採用の記録を置き換え、配信されたURLのまま保存する
+        excluded = {url(old, 'a'): {'first_seen': '2026-12-01', 'excluded': 'low_score'}}
+        self.assertEqual(run(entry(adopted, new, 'a'), seen=excluded, reconsider=True)[1], {url(new, 'a'): {'first_seen': '2026-12-03'}})
+        self.assertIn(f"- URL: {url(new, 'a')}\n- Source: {new}", self.log_text('2026-12'))
+        # 同じフィードに両方が並んでも1件。別の記事は採用する
+        out, seen = run(entry(adopted, new, 'c'), entry(adopted, old, 'c'), entry(adopted, new, 'd'), seen={})
+        self.assertEqual(set(seen), {url(new, 'c'), url(new, 'd')})
+
     def test_limit_overflow_is_retriable_not_permanently_excluded(self):
         self.feed_titles([f'Copilot code review supports option {i}' for i in range(7)])
         code, out, err = self.run_collect(today='2026-10-24', skip_brave=True)

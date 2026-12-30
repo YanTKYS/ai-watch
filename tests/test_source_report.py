@@ -63,6 +63,10 @@ class SourceReport(unittest.TestCase):
         self.assertIsNone(infer('https://github.com/openai/codex-other/releases/tag/v1'))
         self.assertIsNone(infer('https://github.com/unrelated/repo/releases/tag/v1'))
         self.assertIsNone(infer('https://[invalid'))
+        for host in ('github.blog', 'blog.github.com'):
+            self.assertEqual(infer(f'https://{host}/changelog/2026-12-01-a'), 'GitHub Changelog')
+        self.assertIsNone(infer('https://blog.github.com/news/2026-12-01-a'))
+        self.assertIsNone(infer('https://blog.github.com.evil.example/changelog/2026-12-01-a'))
         self.config.feeds.append(self.config.feeds[0])
         self.assertIsNone(infer('https://openai.com/index/a'))
 
