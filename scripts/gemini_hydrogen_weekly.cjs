@@ -29,7 +29,7 @@ const LIMITS = Object.freeze({ fileBytes: 2_000_000, articles: 60, title: 200, c
 const FEEDS = Object.freeze({
   'OpenAI News': ['openai.com', '/'],
   'Google DeepMind News': ['deepmind.google', '/blog/'],
-  'GitHub Changelog': ['github.blog', '/changelog/'],
+  'GitHub Changelog': [['github.blog', 'blog.github.com'], '/changelog/'],
   'Claude Code Releases': ['github.com', '/anthropics/claude-code/releases/'],
   'OpenAI Codex Releases': ['github.com', '/openai/codex/releases/'],
   'MCP Specification Releases': ['github.com', '/modelcontextprotocol/modelcontextprotocol/releases/'],
@@ -65,7 +65,7 @@ function sourceURL(value, feed, key) {
     const u = new URL(value), allowed = FEEDS[feed];
     const decoded = decodeURIComponent(decodeURIComponent(value));
     if (!allowed || !['https:', 'http:'].includes(u.protocol) || u.username || u.password || u.port
-        || u.hostname !== allowed[0] || !u.pathname.startsWith(allowed[1]) || secretLike(decoded, key)
+        || ![allowed[0]].flat().includes(u.hostname) || !u.pathname.startsWith(allowed[1]) || secretLike(decoded, key)
         || [...u.searchParams.keys()].some(k => /^(?:token|access_token|api_key|apikey|key|secret|signature|sig|password|authorization)$/i.test(k))) return null;
     const canonical = new URL(u); canonical.hash = '';
     return { original: value, canonical: canonical.href, host: u.hostname };
@@ -206,7 +206,7 @@ function museItems(files, key, refs, start) {
         problem: importField(f['何を楽にするのか'], key), mechanism: importField(f['再現の仕組み'], key),
         novelty: f['何が新しくなったか'] ? importField(f['何が新しくなったか'], key) : null, evidence_level: 'idea_unverified' };
       if (chars(newsJSON(entry)) > LIMITS.importItem) stop('input_budget_exceeded');
-      out.push(entry); refs.push({ id: entry.id, source_type: 'muse', source_path: file.path, title, urls: urlsIn(f['出典リンク'], key) });
+      out.push(entry); refs.push({ id: entry.id, source_type: 'muse', source_path: file.path, title, urls: urlsIn([f['出典リンク'], f['出典']].filter(Boolean).join('\n'), key) });
     }
     rows.push({ path: file.path, sha256: sha256(file.bytes), count: rec.items.length, collected });
   }

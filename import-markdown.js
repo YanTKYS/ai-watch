@@ -157,6 +157,19 @@ const ImportMarkdown = (() => {
   }
   const grok = markdown => fieldRecords(markdown);
   const muse = markdown => fieldRecords(markdown, true);
-  return { safeLink, link, inline, cells, blocks, render, grok, muse };
+  // Museの出典欄は「出典リンク」と「出典」の2通りの欄名がある。両方を集め、同じ出典は1回だけ返す。
+  // 行がURLだけ（空白・" / "区切りの複数も可）ならリンク、それ以外は原文のまま文字として扱う。
+  function museSources(fields) {
+    const found = new Map();
+    for (const key of ["出典リンク", "出典"]) for (const line of (fields[key] || "").split("\n")) {
+      const text = line.trim();
+      if (!text) continue;
+      const urls = text.split(/\s+(?:\/\s+)?/);
+      if (urls.every(safeLink)) for (const url of urls) { if (!found.has(safeLink(url))) found.set(safeLink(url), { text: url, url: true }); }
+      else if (!found.has(text)) found.set(text, { text, url: false });
+    }
+    return [...found.values()];
+  }
+  return { safeLink, link, inline, cells, blocks, render, grok, muse, museSources };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = ImportMarkdown;

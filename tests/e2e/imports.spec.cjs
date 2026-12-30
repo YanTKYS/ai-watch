@@ -304,6 +304,31 @@ test('Muse handles missing fields, unknown long labels, multiline Markdown, inje
   await noOverflow(page);
 });
 
+test('Muse shows 出典 and 出典リンク as one source section without duplicate links or unknown-field output', async ({ page, mock }) => {
+  const idea = (n, source) => `\n## ${n}. （合成）案${n}\n\n- 分野: 経理\n- 何を楽にするのか: 課題\n- 再現の仕組み: 方法\n${source}`;
+  mock.museText = '# （合成）出典欄\n\n- 収集日: 2026-11-03\n- 収集元: Muse\n- 件数: 4件\n'
+    + idea(1, '- 出典: https://example.com/a / https://example.com/b\n')
+    + idea(2, '- 出典リンク: https://example.com/a\n- 出典: https://example.com/a\n- 出典: https://example.com/c\n')
+    + idea(3, '') + idea(4, '- 出典: javascript:alert(1)\n');
+  await page.goto('/?source=m');
+  const cards = page.locator('.muse-card'); await expect(cards).toHaveCount(4);
+  const expected = [['https://example.com/a', 'https://example.com/b'], ['https://example.com/a', 'https://example.com/c'], [], []];
+  for (let i = 0; i < 4; i++) {
+    await cards.nth(i).locator('summary').click();
+    await expect(cards.nth(i).locator('.muse-source a')).toHaveText(expected[i]);
+    await expect(cards.nth(i).locator('details h4')).toHaveText(['再現の仕組み', '出典リンク']);
+  }
+  await expect(cards.nth(2).locator('.muse-source')).toContainText('（記載なし）');
+  await expect(cards.nth(3).locator('.muse-source')).toContainText('javascript:alert(1)');
+  // 既存の原記録（「出典」表記の日）も、ファイルを変えずに同じ欄へ表示する。
+  mock.museText = fs.readFileSync(path.join(root, 'imports/m/muse-20261229.md'), 'utf8');
+  await page.getByRole('button', { name: '一覧を更新', exact: true }).click();
+  await expect(cards).toHaveCount(10);
+  await expect(page.locator('.muse-source a')).toHaveCount(M.muse(mock.museText).items.flatMap(i => M.museSources(i.fields)).length);
+  await expect(page.locator('.muse-source').filter({ hasText: '（記載なし）' })).toHaveCount(0);
+  await noOverflow(page);
+});
+
 test('Muse API, malformed catalogue, empty text and deployment errors retry; invalid selection fetches no body', async ({ page, mock }) => {
   mock.fail = true; await page.goto('/?source=m');
   await expect(page.locator('#import-status')).toContainText('制限');

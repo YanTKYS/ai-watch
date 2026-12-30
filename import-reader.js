@@ -93,7 +93,7 @@ const ImportReader = (() => {
       fallback.appendChild(ImportMarkdown.render(document, text, 3)); content.appendChild(fallback);
     } else {
       if (parsed.preamble.trim()) content.appendChild(ImportMarkdown.render(document, parsed.preamble, 3));
-      const known = new Set(["分野", "何を楽にするのか", "再現の仕組み", "何が新しくなったか", "出典リンク"]);
+      const known = new Set(["分野", "何を楽にするのか", "再現の仕組み", "何が新しくなったか", "出典リンク", "出典"]);
       parsed.items.forEach((item, index) => {
         const card = make("article", undefined, "muse-card"), fields = item.fields;
         const title = make("h3", undefined, "muse-card-title");
@@ -114,10 +114,14 @@ const ImportReader = (() => {
         addField(details, "再現の仕組み", fields["再現の仕組み"]);
         if (Object.hasOwn(fields, "何が新しくなったか")) addField(details, "何が新しくなったか", fields["何が新しくなったか"]);
         const source = make("section", undefined, "muse-source"); source.appendChild(make("h4", "出典リンク"));
-        const value = fields["出典リンク"], p = make("p");
-        if (ImportMarkdown.safeLink(value)) p.appendChild(ImportMarkdown.link(document, value, value));
-        else p.textContent = value ? value : "（記載なし）";
-        source.appendChild(p); details.appendChild(source);
+        const sources = ImportMarkdown.museSources(fields);
+        for (const { text, url } of sources) {
+          const p = make("p");
+          if (url) p.appendChild(ImportMarkdown.link(document, text, text)); else p.textContent = text;
+          source.appendChild(p);
+        }
+        if (!sources.length) source.appendChild(make("p", "（記載なし）"));
+        details.appendChild(source);
         for (const [key, value] of Object.entries(fields)) if (!known.has(key)) addField(details, key, value);
         card.appendChild(details); content.appendChild(card);
       });

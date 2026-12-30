@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 import collect
 import search_index
-from common import ConfigError
+from common import ConfigError, same_article_urls
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -20,16 +20,19 @@ def cell(value: object) -> str:
 
 
 def inferred_feed(url: str, config: collect.Config) -> str | None:
-    """除外URLの出所を推定。GitHubはリポジトリ、ニュースは一意のホストのみ。
+    """除外URLの出所を推定。GitHubはリポジトリ、ニュースは一意のホストのみ（Changelogの記事は新旧2ホスト）。
 
     seenにはFeedがないため確定値ではない。曖昧な場合は未帰属とし、URLは出力しない。
     """
     try:
         target = urlsplit(url)
+        hosts = {urlsplit(u).hostname for u in same_article_urls(url)}
         matches = []
         for feed in config.feeds:
             source = urlsplit(feed.url)
-            if target.hostname != source.hostname:
+            if source.hostname not in hosts:
+                continue
+            if target.hostname != source.hostname and not source.path.startswith("/changelog/"):
                 continue
             if source.hostname == "github.com":
                 if not source.path.endswith("/releases.atom"):

@@ -16,6 +16,7 @@ ai-watch のサイト・収集・要約パイプラインの**主要な変更**�
 
 ## 2026-12（版なし）
 
+- **2026-12-30 GitHub ChangelogのURL変更とMuseの出典欄への対応**（本採用・不具合修正）: 記事URLのホストが`github.blog`から`blog.github.com`へ変わっても、同じ記事として重複・除外・再評価を判定する。Museの原記録の`出典`欄を`出典リンク`と同じ出典として表示する。既存のログ・履歴・原記録は変更なし。[#72]（[docs/source-quality.md](docs/source-quality.md#既知の制約)・[docs/import-reader.md](docs/import-reader.md#museの業務活用アイデア)）。
 - **2026-12-29 文書の整理**（文書）: 現行ガイドと過去の技術評価（`docs/archive/`）を分け、改善案の一覧 `docs/feature-ideas.md` を廃止（[旧版の全文](https://github.com/YanTKYS/ai-watch/blob/11eb289ad7dbd21e793b8d2b403a1c531e25ff39/docs/feature-ideas.md)）。収集・閲覧の現行仕様を実装に合わせて更新。[#70]。
 - **2026-12-13 カテゴリの枝表現**（本採用）: 日刊の「カテゴリ → 記事」と検索結果の所属を線で示す。収集・分類・検索の順序は変更なし。[#67]（[#66]、[docs/accessibility.md](docs/accessibility.md#カテゴリの枝表現)）。
 
@@ -105,4 +106,5 @@ ai-watch のサイト・収集・要約パイプラインの**主要な変更**�
 [#66]: https://github.com/YanTKYS/ai-watch/issues/66
 [#67]: https://github.com/YanTKYS/ai-watch/pull/67
 [#70]: https://github.com/YanTKYS/ai-watch/issues/70
+[#72]: https://github.com/YanTKYS/ai-watch/issues/72
 [Actions #43722231617]: https://github.com/YanTKYS/ai-watch/actions/runs/43722231617

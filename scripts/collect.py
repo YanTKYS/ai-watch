@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """生成AI関連の新着情報を日刊で収集し、月単位のMarkdownログへ追記する（news-watch の collect.py を流用）。
 
-1. 公式フィード（RSS / Atom・GitHub Releases）: タイトル・URL・公開日を logs/ と data/seen.json に保存する。
+1. 公式フィード（RSS / Atom・GitHub Releases）: タイトル・URL・公開日（リリースは項目数・短い抜粋も）を logs/ に、
+   採否の履歴を data/seen.json に保存する。
 2. Brave Search API（X検索・一般Web検索）: 利用規約上、検索結果は保存しない。取得品質の件数だけを
    data/brave-usage.json と Actionsログに残す（brave.py）。1日最大4リクエスト・1日1回。
 
@@ -28,7 +29,7 @@ import brave
 import feeds
 import selection
 import collection_status
-from common import JST, ConfigError, compile_terms, domain_of, matches_any
+from common import JST, ConfigError, compile_terms, domain_of, matches_any, same_article_urls
 
 ROOT = Path(__file__).resolve().parent.parent
 SAME_TITLE_WINDOW_DAYS = 7
@@ -380,19 +381,25 @@ def collect_feeds(config: Config, seen: dict[str, dict], today: str,
                 if id(e) not in selected_ids:
                     skipped(e, "age/title/max_items")
         candidates = []
+        candidate_urls: set[str] = set()
         for e in selected:
             if feed.require_terms and not matches_any(e.title, feed.require_terms):
                 stats.skipped_unmatched += 1  # 生成AIと関係の薄い記事（GitHub Changelog など）
                 skipped(e, "require_keywords")
                 continue
-            known = seen.get(e.url)
+            urls = same_article_urls(e.url)
+            records = [seen[u] for u in urls if u in seen]
+            # ホスト違いの両方が記録済みなら、採用・集約済みを不採用より優先する（再評価で再採用しない）
+            known = next((r for r in records if "excluded" not in r), records[0] if records else None)
             if reconsider_excluded and known is not None and "excluded" in known:
                 known = None
-            if known is not None or e.url in new_items or e.url in rejected:
+            if known is not None or any(u in new_items or u in rejected for u in urls) \
+                    or any(u in candidate_urls for u in urls[1:]):
                 stats.duplicate_items += 1
                 skipped(e, "seen:excluded" if known and "excluded" in known else "seen/duplicate")
                 continue
             candidates.append(e)
+            candidate_urls.add(e.url)
         feed_result["candidates"] = len(candidates)
         if not candidates:
             continue
@@ -505,11 +512,14 @@ def run(
             write_log(logs_dir, today, items)  # ログ→seenの順（途中失敗時に記事を取りこぼさない）
         if items or rejected:
             for item in items:
+                for url in same_article_urls(item.url):  # 再評価で採用した場合、不採用の記録（別ホスト分を含む）を置き換える
+                    seen.pop(url, None)
                 seen[item.url] = {"first_seen": today}
                 for url in item.grouped_urls:
                     seen[url] = {"first_seen": today, "grouped_into": item.url}
             for url, reason in rejected.items():  # 不採用の記事も記録し、次回以降に復活させない
                 if reason not in RETRY_REASONS:
+                    url = next((u for u in same_article_urls(url) if u in seen), url)  # 既存の記録を更新し、二重に残さない
                     first = seen.get(url, {}).get("first_seen", today)
                     seen[url] = {"first_seen": first, "excluded": reason}
             save_json(seen_path, seen)

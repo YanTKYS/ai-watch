@@ -1,6 +1,6 @@
 # Chromium E2E
 
-Python/Nodeの高速な回帰と品質チェックに加え、実際のHTML・JavaScriptをChromiumで操作する**31ケース**をPR CIで実行する。内訳は公式閲覧（`tests/e2e/pages.spec.cjs`）10、Grok・Perplexity・Museの閲覧と情報源切替（`tests/e2e/imports.spec.cjs`）21。テストはローカルHTTP配信だけを利用し、公開Pages・公式フィード・外部APIには接続しない。件数は`npx playwright test --list`で確認できる。
+Python/Nodeの高速な回帰と品質チェックに加え、実際のHTML・JavaScriptをChromiumで操作する**32ケース**をPR CIで実行する。内訳は公式閲覧（`tests/e2e/pages.spec.cjs`）10、Grok・Perplexity・Museの閲覧と情報源切替（`tests/e2e/imports.spec.cjs`）22。テストはローカルHTTP配信だけを利用し、公開Pages・公式フィード・外部APIには接続しない。件数は`npx playwright test --list`で確認できる。
 
 ## セットアップと実行
 
@@ -57,7 +57,7 @@ npx playwright show-trace test-results/<ケースのディレクトリ>/trace.zi
 
 ローカルの失敗ログにも実際のファイルパスが出る。`node_modules/`・`test-results/`・`playwright-report/` はGit管理対象外。トレースにはテスト用のローカル通信と合成/sampleデータを用い、本番APIの結果は入れない。
 
-## 原記録の閲覧と情報源切替の21ケース
+## 原記録の閲覧と情報源切替の22ケース
 
 GitHubの公開Contents APIの応答はブラウザのrouteでfixtureに差し替え、実APIへ接続しない。他の外部通信は失敗にする。
 
@@ -70,7 +70,7 @@ GitHubの公開Contents APIの応答はブラウザのrouteでfixtureに差し�
 | sample分離 | 3 | `source=x/p/m`のどれを付けても本番の原記録とAPIを読まない |
 | 既存の原記録 | 1 | GrokとPerplexityの実ファイルを書き換えずに全文表示 |
 | Grokの例外入力 | 1 | 未知の欄・欠損・長文・解析できない形式 |
-| Muse | 8 | 11/02・11/03の各10件を1280px/375px×ライト/ダークで照合（4）、新年の発見と共有URL・公式の絞り込みへの復帰、欠損・未知欄・注入、API/配信エラーと再試行、遅い応答 |
+| Muse | 9 | 11/02・11/03の各10件を1280px/375px×ライト/ダークで照合（4）、新年の発見と共有URL・公式の絞り込みへの復帰、欠損・未知欄・注入、出典欄の2つの欄名、API/配信エラーと再試行、遅い応答 |
 | 切替時の状態保持 | 1 | 切替リンクが現在の条件を持つこと、往復しても開いた日付・追加表示・スクロール位置・Museの詳細が残ること、320pxでカードの取得日・カテゴリが省略されないこと |
 
 候補表示を公式記事の採用や検索統合とは扱わない。方式・命名・再現テストは[原記録の閲覧](import-reader.md)を参照。

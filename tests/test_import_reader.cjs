@@ -194,3 +194,24 @@ test('both existing Muse records preserve all ten ideas and their optional field
     assert.equal(parsed.items.filter(i => i.fields['何が新しくなったか']).length, date === '20261103' ? 2 : 0);
   }
 });
+
+test('Muse sources accept both labels, keep every source once and leave unsafe values as text', () => {
+  const sources = fields => M.museSources(fields).map(s => [s.text, s.url]);
+  assert.deepEqual(sources({ '出典リンク': 'https://a.test/1' }), [['https://a.test/1', true]]);
+  assert.deepEqual(sources({ '出典': 'https://a.test/1 / https://b.test/2' }), [['https://a.test/1', true], ['https://b.test/2', true]]);
+  assert.deepEqual(sources({ '出典': 'https://a.test/1\n\nhttps://b.test/2', '出典リンク': 'https://b.test/2' }), [['https://b.test/2', true], ['https://a.test/1', true]]);
+  assert.deepEqual(sources({ '出典リンク': 'javascript:alert(1)', '出典': 'https://a.test/1' }), [['javascript:alert(1)', false], ['https://a.test/1', true]]);
+  assert.deepEqual(sources({ '出典': 'https://user:pass@a.test/ 参照' }), [['https://user:pass@a.test/ 参照', false]]);
+  assert.deepEqual(sources({}), []); assert.deepEqual(sources({ '出典リンク': '', '出典': ' ' }), []);
+});
+
+test('existing Muse records resolve source links under either label', () => {
+  for (const date of ['20261103', '20261110', '20261229']) {
+    const { items } = M.muse(fs.readFileSync(`${__dirname}/../imports/m/muse-${date}.md`, 'utf8'));
+    assert.equal(items.length, 10);
+    for (const item of items) {
+      const found = M.museSources(item.fields);
+      assert(found.length && found.every(s => s.url), `${date}: ${item.title}`);
+    }
+  }
+});

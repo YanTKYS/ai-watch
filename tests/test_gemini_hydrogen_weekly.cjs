@@ -98,6 +98,14 @@ test('duplicate URLs are skipped once; index mismatch, unsupported feeds and ove
   assert.throws(() => P.selectInput({ logBytes: Buffer.from(logText([OUTSIDE])), indexBytes: FILES.indexBytes }), { code: 'no_eligible_articles' });
   stopCode(() => P.selectInput({ logBytes: Buffer.from([0xff, 0xfe]), indexBytes: FILES.indexBytes }));
 });
+test('GitHub Changelog accepts its two article hosts and nothing else', () => {
+  for (const host of ['github.blog', 'blog.github.com']) {
+    const url = `https://${host}/changelog/2026-12-01-a`;
+    assert.equal(P.sourceURL(url, 'GitHub Changelog').original, url); assert.equal(P.sourceURL(url, 'OpenAI News'), null);
+  }
+  for (const url of ['https://blog.github.com/news/a', 'https://blog.github.com.evil.example/changelog/a', 'https://github.com/changelog/a'])
+    assert.equal(P.sourceURL(url, 'GitHub Changelog'), null);
+});
 test('a changed input no longer matches the pinned manifest and stops before any request', async () => {
   const changed = files([{ ...ARTICLES[0], title: '（合成）別の題名' }, ...ARTICLES.slice(1)]);
   const calls = [];
@@ -122,6 +130,15 @@ test('imports are read in full from the existing formats; each source keeps its 
   assert.deepEqual(IMPORTED.references.map(r => r.source_type), ['grok', 'grok', 'perplexity', 'perplexity', 'perplexity', 'muse', 'muse', 'muse']);
   assert.match(IMPORTED.manifest.composite_sha256, /^[a-f0-9]{64}$/); assert.equal(IMPORTED.manifest.sources.muse.files[0].count, 3);
   assert.deepEqual(P.selectImports({ imports: IMPORTS, official: P.selectInput({ logBytes: FILES.logBytes, indexBytes: FILES.indexBytes }).snapshot }).manifest, IMPORTED.manifest);
+});
+test('Muse references are read from either source label without duplicates or unsafe URLs', () => {
+  const official = P.selectInput({ logBytes: FILES.logBytes, indexBytes: FILES.indexBytes }).snapshot;
+  const link = '- 出典リンク: https://example-muse.test/idea/0\n';
+  const urls = replacement => P.selectImports({ official, imports: { ...IMPORTS, m: [{ path: 'imports/m/muse-20261104.md',
+    bytes: Buffer.from(museText('2026-11-04', 1).replace(link, replacement)) }] } }).references.at(-1).urls;
+  assert.deepEqual(urls('- 出典: https://a.test/1 / https://b.test/2\n'), ['https://a.test/1', 'https://b.test/2']);
+  assert.deepEqual(urls(link + '- 出典: https://example-muse.test/idea/0\n- 出典: https://b.test/2\n'), ['https://example-muse.test/idea/0', 'https://b.test/2']);
+  assert.deepEqual(urls('- 出典: javascript:alert(1)\n'), []); assert.deepEqual(urls(''), []);
 });
 test('imports stop instead of partially passing: missing files, count/date mismatches, wrong week, over-budget and changed content', () => {
   const official = P.selectInput({ logBytes: FILES.logBytes, indexBytes: FILES.indexBytes }).snapshot;
